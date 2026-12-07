@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #0a1728;
+    --gold: #e9b44c;
+    --cream: #fbf7ef;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(233, 180, 76, 0.55);
+    color: #0a1728;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e9b44c;
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f5ede0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9b99f;
+    border-radius: 999px;
+    border: 2px solid #f5ede0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a89474;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[10.5px] font-bold uppercase tracking-[0.3em] sm:text-[11px];
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-400 text-navy-950 shadow-[0_14px_30px_-14px_rgba(217,159,50,0.85)] hover:-translate-y-0.5 hover:bg-gold-300 hover:shadow-[0_18px_36px_-14px_rgba(217,159,50,0.95)];
+  }
+
+  .btn-navy {
+    @apply btn bg-navy-900 text-cream hover:-translate-y-0.5 hover:bg-navy-800;
+  }
+
+  .btn-outline {
+    @apply btn border border-navy-900/20 bg-transparent text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-cream;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-cream/30 bg-transparent text-cream hover:border-cream hover:bg-cream hover:text-navy-900;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent px-4 text-navy-700 hover:bg-navy-900/5;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-[15px];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-sm text-ink shadow-[0_1px_0_rgba(10,23,40,0.02)] outline-none transition placeholder:text-navy-400/70 focus:border-gold-400 focus:ring-4 focus:ring-gold-400/15;
+  }
+
+  .input-lg {
+    @apply rounded-2xl px-5 py-3.5;
+  }
+
+  .input-invalid {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-100;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-navy-600;
+  }
+
+  .card {
+    @apply rounded-3xl border border-navy-900/[0.07] bg-white shadow-[0_2px_10px_rgba(10,23,40,0.03)];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-wide;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-navy-900/10 bg-white/70 px-3 py-1 text-[11px] font-semibold text-navy-600;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-bold text-navy-900 transition hover:text-gold-600;
+  }
+
+  .product-media {
+    @apply relative aspect-square overflow-hidden bg-sand;
+  }
+
+  .surface-grain {
+    background-image: radial-gradient(rgba(10, 23, 40, 0.075) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(10, 23, 40, 0.045) 0.7px, transparent 0.7px);
+    background-size: 18px 18px, 18px 18px;
+    background-position: 0 0, 9px 9px;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-navy-900/[0.06];
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1 text-[11.5px] font-semibold text-red-600;
+  }
+
+  .table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+
+  .admin-table {
+    @apply w-full min-w-[720px] border-collapse text-left text-sm;
+  }
+  .admin-table th {
+    @apply whitespace-nowrap border-b border-navy-900/10 px-4 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-navy-500;
+  }
+  .admin-table td {
+    @apply border-b border-navy-900/[0.06] px-4 py-3.5 align-middle text-navy-700;
+  }
+  .admin-table tbody tr {
+    @apply transition-colors hover:bg-navy-900/[0.025];
+  }
+
+  .admin-input {
+    @apply w-full rounded-xl border border-navy-900/10 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-gold-400 focus:ring-4 focus:ring-gold-400/10;
+  }
+
+  .admin-label {
+    @apply mb-1 block text-[10.5px] font-bold uppercase tracking-[0.14em] text-navy-500;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hero-glow {
+    background: radial-gradient(circle at 30% 20%, rgba(233, 180, 76, 0.18), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(93, 141, 180, 0.22), transparent 50%);
+  }
+}
+
+@layer utilities {
+  .animate-delay-1 {
+    animation-delay: 80ms;
+  }
+  .animate-delay-2 {
+    animation-delay: 160ms;
+  }
+  .animate-delay-3 {
+    animation-delay: 240ms;
+  }
+  .animate-delay-4 {
+    animation-delay: 320ms;
+  }
+  .animate-delay-5 {
+    animation-delay: 400ms;
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .clip-arch {
+    clip-path: ellipse(82% 100% at 50% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Razorpay modal sits above our own toasts. */
+.razorpay-container {
+  z-index: 9999 !important;
+}

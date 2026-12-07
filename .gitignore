@@ -18,6 +18,9 @@ backend/.mongo-data/
 backend/uploads/*
 !backend/uploads/.gitkeep
 
+# Vercel local link
+.vercel/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
